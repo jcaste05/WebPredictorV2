@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: webpredictor-ingress
+  namespace: webpredictor
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+spec:
+  tls:
+    - hosts:
+        - web-predictor.local
+      secretName: webpredictor-tls # Name of the TLS secret created before
+  rules:
+    - host: web-predictor.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: api # Name of the Service created for the API
+                port:
+                  number: 8000 # Port defined in the Service for the API

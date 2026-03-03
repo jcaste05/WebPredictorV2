@@ -1,0 +1,29 @@
+import base64
+import hashlib
+import hmac
+
+from fastapi import Request
+
+from api.config import IP_KEY_SALT
+
+
+def hash_ip(ip: str) -> str:
+    key_bytes = IP_KEY_SALT.encode("utf-8")
+    ip_bytes = ip.encode("utf-8")
+    digest = hmac.new(key_bytes, ip_bytes, hashlib.sha256).digest()
+    b64hash = base64.urlsafe_b64encode(digest).decode("ascii").rstrip("=")
+    return b64hash
+
+
+async def real_ip(request: Request) -> str:
+    ip = ""
+    if request.headers.get("x-forwarded-for"):
+        xff = request.headers.get("x-forwarded-for")
+        ip = xff.split(",")[0].strip()
+    elif request.headers.get("x-real-ip"):
+        xrip = request.headers.get("x-real-ip")
+        ip = xrip.strip()
+    else:
+        ip = request.client.host if request.client else "unknown"
+
+    return hash_ip(ip)

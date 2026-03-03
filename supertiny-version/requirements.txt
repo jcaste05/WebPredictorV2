@@ -1,0 +1,22 @@
+# Core API
+fastapi==0.115.0
+uvicorn==0.30.0
+
+# Auth & Security
+PyJWT==2.11.0
+passlib[bcrypt]==1.7.4
+bcrypt==3.2.2
+
+# Database
+SQLAlchemy==2.0.44
+psycopg2-binary==2.9.9
+
+# Rate limiting
+fastapi-limiter==0.1.6
+redis==7.0.1
+
+# Logging
+python-json-logger==2.0.7
+
+# Form parsing
+python-multipart==0.0.9
